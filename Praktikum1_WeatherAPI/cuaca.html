@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🌤️ Cek Cuaca Dunia</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #2563eb, #6366f1);
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 40px 20px;
+    }
+
+    h1 {
+      font-size: 2.3rem;
+      margin-bottom: 25px;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+      text-align: center;
+    }
+
+    .search-box {
+      display: flex;
+      gap: 10px;
+      background: rgba(255,255,255,0.15);
+      padding: 20px;
+      border-radius: 16px;
+      backdrop-filter: blur(10px);
+      width: 100%;
+      max-width: 500px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+    }
+
+    input {
+      flex: 1;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: none;
+      font-size: 16px;
+      color: #1e293b;
+    }
+
+    button {
+      padding: 12px 18px;
+      border-radius: 10px;
+      border: none;
+      background: #06b6d4;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #0284c7;
+      transform: scale(1.05);
+    }
+
+    .results {
+      margin-top: 40px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center; /* 🔥 Pusatkan hasil di tengah */
+      gap: 20px;
+      width: 100%;
+      max-width: 900px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.15);
+      border-radius: 20px;
+      padding: 25px;
+      width: 300px;
+      text-align: center;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 5px 25px rgba(0,0,0,0.25);
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+      background: rgba(255,255,255,0.25);
+    }
+
+    .card h2 {
+      font-size: 1.4rem;
+      margin-bottom: 8px;
+    }
+
+    .temp {
+      font-size: 2.8rem;
+      color: #facc15;
+      font-weight: bold;
+      margin: 10px 0;
+    }
+
+    .info {
+      line-height: 1.8;
+      color: #e0f2fe;
+      font-size: 15px;
+      text-align: left;
+    }
+
+    .info b {
+      color: #fff;
+    }
+
+    .weather-icon {
+      width: 80px;
+      height: 80px;
+      margin: 10px 0;
+    }
+
+    .clear-btn {
+      margin-top: 20px;
+      background: rgba(255,255,255,0.2);
+      border: none;
+      padding: 10px 16px;
+      color: #fff;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .clear-btn:hover {
+      background: rgba(255,255,255,0.35);
+    }
+
+    .footer {
+      margin-top: 30px;
+      font-size: 14px;
+      opacity: 0.8;
+      text-align: center;
+    }
+
+    a {
+      color: #bae6fd;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🌦️ Cek Cuaca Berdasarkan Kota</h1>
+
+  <div class="search-box">
+    <input type="text" id="cityInput" placeholder="Masukkan nama kota... (contoh: Tokyo, Bandung, Paris)">
+    <button id="btnSearch">Cari</button>
+  </div>
+
+  <button class="clear-btn" id="btnClear">Hapus Semua Hasil</button>
+
+  <div class="results" id="results"></div>
+
+  <div class="footer">
+    Repo: <strong>3006_WeatherApi</strong><br>
+    Data cuaca dari <a href="https://www.weatherapi.com/" target="_blank">WeatherAPI</a>
+  </div>
+
+  <script>
+    const apiKey = "38430600857a43a180740427250610";
+
+    $("#btnSearch").click(function () {
+      const kota = $("#cityInput").val().trim();
+      if (!kota) {
+        alert("Masukkan nama kota terlebih dahulu 😊");
+        return;
+      }
+
+      const url = `https://api.weatherapi.com/v1/current.json?key=${apiKey}&q=${kota}&aqi=no`;
+
+      $.ajax({
+        url: url,
+        method: "GET",
+        success: function (data) {
+          const lokasi = data.location.name;
+          const negara = data.location.country;
+          const provinsi = data.location.region;
+          const kecamatan = data.location.name;
+          const suhu = data.current.temp_c;
+          const lon = data.location.lon;
+          const lat = data.location.lat;
+          const kondisi = data.current.condition.text;
+          const icon = data.current.condition.icon;
+
+          const card = `
+            <div class="card">
+              <h2>Lokasi: ${lokasi}</h2>
+              <img src="https:${icon}" class="weather-icon" alt="ikon cuaca">
+              <div class="temp">${suhu}°C</div>
+              <div class="info">
+                🌍 <b>Negara:</b> ${negara}<br>
+                🏙️ <b>Provinsi:</b> ${provinsi}<br>
+                📌 <b>Kecamatan:</b> ${kecamatan}<br>
+                ☁️ <b>Kondisi Cuaca:</b> ${kondisi}<br>
+                📍 <b>Longitude:</b> ${lon}<br>
+                📍 <b>Latitude:</b> ${lat}
+              </div>
+            </div>
+          `;
+
+          $("#results").append(card);
+          $("#cityInput").val("");
+        },
+        error: function () {
+          alert("Kota tidak ditemukan atau API sedang bermasalah 😢");
+        },
+      });
+    });
+
+    $("#btnClear").click(function () {
+      $("#results").html("");
+    });
+  </script>
+
+</body>
+</html>
