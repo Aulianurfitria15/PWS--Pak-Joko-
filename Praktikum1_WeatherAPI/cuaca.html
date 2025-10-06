@@ -185,11 +185,15 @@
           const provinsi = data.location.region;
           const kecamatan = data.location.name;
           const suhu = data.current.temp_c;
-          const lon = data.location.lon;
-          const lat = data.location.lat;
-          const kondisi = data.current.condition.text;
-          const icon = data.current.condition.icon;
-          const waktu = data.location.localtime;
+            const suhuF = data.current.temp_f;
+            const angin = data.current.wind_kph;
+            const kelembapan = data.current.humidity;
+            const lon = data.location.lon;
+            const lat = data.location.lat;
+            const kondisi = data.current.condition.text;
+            const icon = data.current.condition.icon;
+            const waktu = data.location.localtime;
+
 
 
           const card = `
@@ -201,6 +205,8 @@
                 🌍 <b>Negara:</b> ${negara}<br>
                 🏙️ <b>Provinsi:</b> ${provinsi}<br>
                 📌 <b>Kecamatan:</b> ${kecamatan}<br>
+                💨 <b>Kecepatan Angin:</b> ${angin} km/jam<br>  
+                💧 <b>Kelembapan:</b> ${kelembapan}%<br>       
                 ☁️ <b>Kondisi Cuaca:</b> ${kondisi}<br>
                 📍 <b>Longitude:</b> ${lon}<br>
                 📍 <b>Latitude:</b> ${lat}
